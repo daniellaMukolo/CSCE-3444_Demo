@@ -7,7 +7,8 @@
 //   Log in and Create your account. Shows the server's messages next to each field.
 //
 // HOW IT CONNECTS
-//   - App.tsx shows it when useAuth().user is empty.
+//   - App.tsx shows it when useAuth().user is empty, except at "/" (the landing page);
+//     /sign-up opens it in Create your account mode.
 //   - Sends requests through lib/api/auth.ts. The rules (8+ character password,
 //     lockout after 5 failures, hashing) are enforced by wellness/auth.py on the server.
 //   - After success it calls setUser(user), and App.tsx switches to the Today page.
@@ -17,7 +18,7 @@
 // =============================================================================
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { useLocation } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { Leaf, LockKeyhole } from 'lucide-react';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { Character } from '@/components/Character';
@@ -27,10 +28,10 @@ import { ApiError, errorMessage } from '@/lib/api/client';
 
 type Mode = 'login' | 'register';
 
-export function AuthPage() {
+export function AuthPage({ initialMode = 'login' }: { initialMode?: Mode }) {
   const { setUser, years, sessionEnded } = useAuth();
-  const [, navigate] = useLocation();
-  const [mode, setMode] = useState<Mode>('login');
+  const [location, navigate] = useLocation();
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', year: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState('');
@@ -58,7 +59,9 @@ export function AuthPage() {
     try {
       const result = mode === 'login' ? await login(form.email, form.password) : await register(form);
       setUser(result.user); // AuthProvider now has a user, so App.tsx shows the app
-      if (mode === 'register') navigate('/'); // new accounts start on the Today page
+      // New accounts, and logins from the landing page's /login or /sign-up links, start on
+      // the Today page; a login reached from a page address (like /log) stays on that page.
+      if (mode === 'register' || location === '/login' || location === '/sign-up') navigate('/');
     } catch (error) {
       // Sign-up problems come back per field; a failed login comes back as one message.
       if (error instanceof ApiError && error.data.errors) setErrors(error.data.errors);
@@ -97,7 +100,8 @@ export function AuthPage() {
   return (
     <div className="auth-shell">
       <section className="panel auth-card">
-        <div className="brand auth-brand">
+        {/* The brand block links back to the landing page. */}
+        <Link href="/" className="brand auth-brand" aria-label="Student Wellness Planner home">
           <div className="brand-mark">
             <Leaf size={21} />
           </div>
@@ -105,7 +109,7 @@ export function AuthPage() {
             <div className="brand-name">Student Wellness Planner</div>
             <div className="brand-caption">A softer kind of planner</div>
           </div>
-        </div>
+        </Link>
         <Character name="today" className="auth-mascot" />
         <div className="eyebrow">{mode === 'login' ? 'Welcome back' : 'Make some room for you'}</div>
         <h1 className="page-title auth-title">{mode === 'login' ? 'Log in' : 'Create your account'}</h1>

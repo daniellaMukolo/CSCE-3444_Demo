@@ -1,10 +1,17 @@
 # Replit settings for the Student Wellness Planner.
-# Pressing Run starts start.sh (Flask backend + React front end). Do NOT deploy/publish.
+# Pressing Run starts start.sh (Flask backend + React front end) for development.
+# Publishing uses deploy.sh instead (see [deployment] below and REPLIT_SETUP.md).
 modules = ["nodejs-22", "python-3.12"]
 run = "bash start.sh"
 
 [nix]
 channel = "stable-24_05"
+
+# Publish: build the React pages once, then run one server (Flask + waitress) for pages and API.
+[deployment]
+deploymentTarget = "autoscale"
+build = ["bash", "deploy.sh", "build"]
+run = ["bash", "deploy.sh", "run"]
 
 # The Run button starts the "Start application" workflow; the preview opens once port 5173 is ready.
 [workflows]

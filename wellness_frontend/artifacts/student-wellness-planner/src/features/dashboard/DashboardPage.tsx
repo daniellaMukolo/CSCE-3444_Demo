@@ -247,7 +247,7 @@ export function DashboardPage() {
             <div className="panel-heading">
               <h2>A kind little nudge</h2>
             </div>
-            <p style={{ fontSize: 14, lineHeight: 1.7, color: '#68796b', margin: '0 0 5px' }}>
+            <p style={{ fontSize: 14, lineHeight: 1.7, color: '#5f6e61', margin: '0 0 5px' }}>
               {log.note ? `“${log.note}”` : 'You can adjust the plan. Rest is part of the plan.'}
             </p>
             {log.note && (

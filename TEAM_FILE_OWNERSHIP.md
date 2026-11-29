@@ -77,6 +77,7 @@ Every code file starts with a header that covers:
 
 **Front end: her original design (from her Replit prototype)**
 - `index.css`: the whole visual design. Later sections were added in her style.
+- `features/home/PublicHome.tsx`: the public landing page, with her WAVE accessibility fixes
 - `components/layout/Shell.tsx`: sidebar, top bar and phone navigation
 - `components/Heading.tsx`
 - `components/Panel.tsx`
@@ -115,7 +116,8 @@ These connect everyone's parts. Several still carry Malika's prototype layout, a
   - `wellness/templates/base.html`
   - `wellness/templates/_macros.html`
   - `wellness/static/style.css`
-- Tests: `tests/conftest.py` and `tests/test_api.py` (each person can add tests for their own section)
+- Tests: `tests/conftest.py`, `tests/test_api.py` and `tests/test_frontend.py` (each person can add tests for their own section)
+- `wellness/frontend.py`: serves the built React pages in the published app
 - `requirements.txt` and `README.md`
 
 **Front end**
@@ -147,7 +149,7 @@ These connect everyone's parts. Several still carry Malika's prototype layout, a
   - `lib/dates.ts` *(credit: Malika's date formatting)*
 - `wellness_frontend/replit.md`: front-end guide
 
-**Replit hosting (Bobby):** `.replit`, `start.sh`, `REPLIT_SETUP.md`, `make_replit_zip.py`
+**Replit hosting and publishing (Bobby):** `.replit`, `start.sh`, `deploy.sh`, `REPLIT_SETUP.md`, `make_replit_zip.py`
 
 ## Replit template files (no one needs to claim these)
 

@@ -240,7 +240,7 @@ export function LogPage({ notify }: { notify: (text: string) => void }) {
           {/* Every section is optional; this note says so, and why logging more still helps. */}
           <Panel>
             <SectionHeading character="progress" title="Log what helps you" />
-            <p style={{ fontSize: 13, lineHeight: 1.7, color: '#718071', margin: 0 }} data-testid="text-log-what-helps">
+            <p style={{ fontSize: 13, lineHeight: 1.7, color: '#606d60', margin: 0 }} data-testid="text-log-what-helps">
               Every section is optional. Log only the parts you want help with, and skip the rest. The more areas you
               log, though, the more Your patterns can show side by side. You might notice that short-sleep nights line
               up with your most stressful days, or that workout days feel calmer.
@@ -258,7 +258,7 @@ export function LogPage({ notify }: { notify: (text: string) => void }) {
           )}
           <Panel>
             <h2>A note on being human</h2>
-            <p style={{ fontSize: 13, lineHeight: 1.7, color: '#718071', margin: '12px 0 0' }}>
+            <p style={{ fontSize: 13, lineHeight: 1.7, color: '#606d60', margin: '12px 0 0' }}>
               This isn’t a grade or a streak. Skip a day, change your mind, and come back when you’re ready.
             </p>
           </Panel>

@@ -32,7 +32,8 @@ All paths below are under `artifacts/student-wellness-planner/src/`.
 - `components/auth/AuthProvider.tsx` — who is logged in; handles logout and the 30-minute session end.
 - `components/layout/Shell.tsx` — sidebar, top bar, phone navigation (`navItems`).
 - `components/` — shared pieces: `Heading`, `Panel`, `Empty`, `Toast`, `FieldError`, `Status` (loading/error). (`components/ui/` is the unused stock UI kit.)
-- `features/auth/` — login and sign-up screen (FR-01).
+- `features/home/` — public landing page shown at `/` to logged-out visitors (`PublicHome`, Malika's design and WAVE fixes).
+- `features/auth/` — login and sign-up screen (FR-01); `/login` and `/sign-up` open it.
 - `features/dashboard/` — Today page (`DashboardPage`, `Metric`).
 - `features/daily-log/` — Daily log page (`LogPage`), one file per tracked area: `SleepSection` (FR-02), `StressSection` (FR-05), `MovementSection` (FR-07), `ScreenTimeSection` (FR-08), `MealsSection` (FR-06), `ReflectionSection`; plus `SupportPanel`, `SavedDaysList`, `LogItem`, and `types.ts` (form state and conversion to/from the API).
 - `features/daily-log/food/` — the picture-based food picker (`FoodPicker`: food type → dishes → ingredients → portion), `PortionIcon`, `FoodImage` (image file or emoji), and `catalog.ts` (scoring helpers). The foods themselves live in the backend's `data/food_catalog.json`; give any entry an `"image"` path to replace its emoji with a picture.

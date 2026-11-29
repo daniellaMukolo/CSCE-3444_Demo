@@ -13,8 +13,8 @@ friendly, sourced tips.
 
 - **Repository:** https://github.com/daniellaMukolo/CSCE-3444_Demo
 - **Project board:** https://github.com/users/daniellaMukolo/projects/2/views/1
-- **Status:** working build for the midterm demo. **Not deployed:** the team agreed not to
-  deploy until the app is complete.
+- **Status:** final build for the final presentation (November 2026). It is published on Replit
+  from this repository with `deploy.sh` (see [REPLIT_SETUP.md](REPLIT_SETUP.md#publishing-the-final-app)).
 
 ## How the app is built
 
@@ -59,7 +59,7 @@ Then start it:
 Open http://localhost:5173. The demo login is defined in `wellness_planner/wellness/seed.py`
 (`DEMO_EMAIL` / `DEMO_PASSWORD`). It is a local test account only.
 
-To run it on Replit instead (view only, no deploying), see [REPLIT_SETUP.md](REPLIT_SETUP.md).
+To run it on Replit instead, or to publish it, see [REPLIT_SETUP.md](REPLIT_SETUP.md).
 
 ## Checks before you push
 
@@ -94,5 +94,6 @@ Every code file starts with a comment header:
 ## Credits
 
 - **Original visual design and first prototype:** Malika Ray, built in Replit.
+- **Public landing page and its WAVE accessibility fixes:** Malika Ray, from her deployed Replit version.
 - **Character images:** created by Bobby using Codex AI.
 - **AI assistance:** the team used AI tools (Replit AI, ChatGPT Codex, Claude), as the course allows.

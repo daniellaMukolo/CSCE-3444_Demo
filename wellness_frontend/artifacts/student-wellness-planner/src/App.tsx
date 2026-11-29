@@ -3,8 +3,8 @@
 // Top-level app and page routes - Shared (integration: Bobby)
 // =============================================================================
 // WHAT IT DOES
-//   Shows the login screen until someone is logged in, then shows the page that
-//   matches the address (/, /log, /schedule, ...) inside the shared Shell frame.
+//   Shows the landing page or login screen until someone is logged in, then shows the
+//   page that matches the address (/, /log, /schedule, ...) inside the shared Shell frame.
 //   Also shows the short pop-up messages ("Your check-in is saved.").
 //
 // HOW IT CONNECTS
@@ -15,17 +15,19 @@
 //
 // CREDIT
 //   Malika Ray - from her original Replit prototype: the overall page list and the idea of one App with
-//   a Shell around every page (her App/Shell layout). Routing and login are new.
+//   a Shell around every page (her App/Shell layout), and the public landing page
+//   (features/home). Routing and login are new.
 // =============================================================================
 
 import { useState } from 'react';
-import { Route, Switch, Router as WouterRouter } from 'wouter';
+import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import { AuthProvider, useAuth } from '@/components/auth/AuthProvider';
 import { Shell } from '@/components/layout/Shell';
 import { Toast } from '@/components/Toast';
 import { AuthPage } from '@/features/auth/AuthPage';
 import { ComparePage } from '@/features/compare/ComparePage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
+import { PublicHome } from '@/features/home/PublicHome';
 import { LogPage } from '@/features/daily-log/LogPage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
 import { ProgressPage } from '@/features/progress/ProgressPage';
@@ -34,12 +36,19 @@ import NotFound from '@/pages/not-found';
 import './index.css';
 
 function Pages() {
-  const { user, checking } = useAuth();
+  const { user, checking, sessionEnded } = useAuth();
+  const [location] = useLocation();
   const [message, setMessage] = useState('');
   const notify = (text: string) => setMessage(text);
 
   if (checking) return <div className="auth-shell subtle">Loading…</div>;
-  if (!user) return <AuthPage />;
+  if (!user) {
+    // Logged out: "/" is Malika's landing page, /sign-up opens sign-up, and any other
+    // address (/login, or a page like /log) asks the visitor to log in. After a
+    // 30-minute time-out the login screen shows instead, so the time-out note is seen.
+    if (location === '/' && !sessionEnded) return <PublicHome />;
+    return <AuthPage key={location} initialMode={location === '/sign-up' ? 'register' : 'login'} />;
+  }
 
   return (
     <>

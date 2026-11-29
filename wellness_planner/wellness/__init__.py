@@ -8,7 +8,8 @@ WHAT THIS FILE DOES
 
 HOW IT CONNECTS
     - db.py (database), seed.py (demo data), auth.py (accounts) are set up here.
-    - main.py, sleep.py and progress.py are the original server-rendered HTML pages.
+    - main.py, sleep.py and progress.py are the original server-rendered HTML pages
+      (left out of the published app, where frontend.py serves the React pages instead).
     - api/ is the JSON API the React front end uses (wellness_frontend); every route
       there starts with /api.
     - tests/conftest.py calls create_app(test_config) to use a temporary database.
@@ -35,6 +36,8 @@ def create_app(test_config=None):
         # TEMPORARY: show the demo account's login on the login screen (for teammates,
         # instructors and testers). Set SHOW_DEMO_LOGIN=0 to hide it; turn it off before deploying.
         SHOW_DEMO_LOGIN=os.environ.get("SHOW_DEMO_LOGIN", "1") != "0",
+        # Folder of the built React pages; only set for the published app (see deploy.sh).
+        FRONTEND_DIST=os.environ.get("FRONTEND_DIST"),
     )
     # On Replit the app is shown inside replit.com's preview frame, which browsers treat as a
     # different site; the login cookie must be SameSite=None + Secure or it isn't sent there.
@@ -51,14 +54,22 @@ def create_app(test_config=None):
     seed.init_app(app)
 
     from . import auth, main, progress, sleep
-    app.register_blueprint(auth.bp)
-    app.register_blueprint(main.bp)
-    app.register_blueprint(sleep.bp)
-    app.register_blueprint(progress.bp)
+    app.register_blueprint(auth.bp)   # also loads the logged-in user for every request
+    # The original server-rendered pages use "/", "/profile" and "/progress", the same
+    # addresses as the React pages, so the published app (FRONTEND_DIST set) leaves them out.
+    if not app.config.get("FRONTEND_DIST"):
+        app.register_blueprint(main.bp)
+        app.register_blueprint(sleep.bp)
+        app.register_blueprint(progress.bp)
 
     # JSON API for the React front end (wellness_frontend); every route starts with /api.
     from .api import register_api
     register_api(app)
+
+    # Published app: Flask also serves the built React pages (deploy.sh builds them).
+    if app.config.get("FRONTEND_DIST"):
+        from . import frontend
+        frontend.init_app(app)
 
     # Teammates' features (schedule, stress, food, exercise, screen time, compare) are API
     # modules under api/; they're registered in api/__init__.py, not here.

@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "wellness_replit.zip")
-FILES = [".replit", "start.sh", "REPLIT_SETUP.md"]
+FILES = [".replit", "start.sh", "deploy.sh", "REPLIT_SETUP.md"]
 FOLDERS = ["wellness_planner", "wellness_frontend"]
 # .replit-artifact: Replit's "artifact" settings from the original prototype make Replit run its own
 # front-end copy (without the backend) and take over the Run button, so they stay out of the upload.

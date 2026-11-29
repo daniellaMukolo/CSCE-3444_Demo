@@ -146,5 +146,6 @@ The `.gitignore` files already skip these; check `git status` anyway.
 
 ## 8. Deploying
 
-**We don't deploy until the team agrees the app is complete.** This includes Replit's Publish
-button. To show the app, run it locally or use the Replit preview (see REPLIT_SETUP.md).
+The published app is built from GitHub `main` with `deploy.sh` (Replit's Publish button; see
+"Publishing the final app" in REPLIT_SETUP.md). Publish only code that is already on `main`, so
+the live app always matches the repository.
